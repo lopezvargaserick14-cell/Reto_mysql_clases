@@ -1,9 +1,9 @@
 use base_ejemplo;
 
-CREATE TABLE  if not exists peliculas (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  titulo VARCHAR(100),
-  edad_recomendada INT
+CREATE TABLE if not exists peliculas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    edad_recomendada INT
 );
 
 INSERT INTO peliculas (id, titulo, edad_recomendada) values
@@ -13,18 +13,17 @@ INSERT INTO peliculas (id, titulo, edad_recomendada) values
 
 DELIMITER //
 create function clasificar_pelicula(edad int)
-returns varchar(50)
+returns varchar(20)
 deterministic
-no sql
 BEGIN
-	IF edad_recomendada < 12 then 
-		return "Para niños";
-	elseif edad_recomendada < 18 then
-		return "Para bolsones";
-	else
-		return "Para adultos";
-	end if;
+    IF edad < 13 then
+        return "Para niños";
+    elseif edad < 18 then
+        return "Para adolescentes";
+    else
+        return "Para adultos";
+    end if;
 END //
 DELIMITER ;
 
-select titulo, edad_recomendada from peliculas order by titulo asc;
+select titulo, clasificar_pelicula(edad_recomendada) as clasificacion from peliculas order by titulo asc;
